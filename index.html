@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Watch AFC & Staffing - iOS 26 Liquid Glass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dynamic Gradient Background */
+        body {
+            background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #60a5fa, #93c5fd);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            color: #111827; /* Dark text for contrast */
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Liquid Glass Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.5s ease-out;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Moving Background Shapes (Decorative Layers) -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 p-4 transition-all duration-300" id="navbar">
+        <div class="glass-panel mx-auto max-w-7xl rounded-[2rem] px-6 py-4 flex justify-between items-center">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600/20 p-2 rounded-xl backdrop-blur-md border border-white/30">
+                    <i data-lucide="heart-handshake" class="w-6 h-6 text-blue-900"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-gray-900">Care Watch</span>
+            </div>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex gap-8 items-center font-medium text-gray-800">
+                <a href="#home" class="hover:text-blue-700 transition-colors">Home</a>
+                <a href="#about" class="hover:text-blue-700 transition-colors">About Us</a>
+                <a href="#services" class="hover:text-blue-700 transition-colors">Services</a>
+                <a href="#contact" class="glass-button px-5 py-2 rounded-2xl text-blue-900 font-semibold text-sm">
+                    Contact
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden glass-button p-2 rounded-xl text-gray-800">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-24 left-4 right-4 glass-panel rounded-3xl p-6 flex-col gap-4 animate-float">
+            <a href="#home" class="text-lg font-medium text-gray-800 p-2 hover:bg-white/30 rounded-xl transition">Home</a>
+            <a href="#about" class="text-lg font-medium text-gray-800 p-2 hover:bg-white/30 rounded-xl transition">About Us</a>
+            <a href="#services" class="text-lg font-medium text-gray-800 p-2 hover:bg-white/30 rounded-xl transition">Services</a>
+            <a href="#contact" class="glass-button w-full py-3 rounded-2xl text-center text-blue-900 font-bold mt-2">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="pt-32 pb-20 px-4 md:px-8 max-w-7xl mx-auto space-y-16 md:space-y-24">
+        
+        <!-- Hero Section -->
+        <section id="home" class="relative flex flex-col items-center text-center space-y-8 py-10 md:py-20">
+            <div class="glass-panel px-6 py-2 rounded-full mb-4 animate-float">
+                <span class="text-sm font-semibold text-blue-900 uppercase tracking-wider">Compassionate Care & Reliable Staffing</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-blue-900 leading-tight tracking-tight drop-shadow-sm">
+                Specialized Adult <br class="hidden md:block" /> Foster Care.
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-800 max-w-3xl font-light leading-relaxed">
+                Making hearts sing and smiles shine! A warm, cozy home filled with laughter, friendship, and support.
+            </p>
+            
+            <div class="pt-4">
+                <a href="#contact" class="glass-button inline-flex items-center gap-2 px-8 py-4 rounded-[2rem] text-lg font-bold text-blue-900 hover:text-blue-800 group">
+                    Contact Us Today
+                    <i data-lucide="arrow-right" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Us / Philosophy Section -->
+        <section id="about" class="glass-panel rounded-[3rem] p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/20 rounded-full blur-3xl -mr-32 -mt-32"></div>
+            
+            <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Our Philosophy</h2>
+                    <div class="h-1 w-20 bg-blue-600/50 rounded-full"></div>
+                    <p class="text-lg md:text-xl text-gray-800 leading-relaxed">
+                        Our dedicated team of caregivers is like a family, ready to bring joy into everyday moments, ensuring that each person feels valued and cherished.
+                    </p>
+                    <p class="text-gray-700">
+                        At Care Watch, we believe in creating environments where every individual can thrive, supported by professionals who genuinely care.
+                    </p>
+                </div>
+                <div class="relative h-64 md:h-80 w-full rounded-[2.5rem] overflow-hidden glass-card flex items-center justify-center">
+                    <!-- Placeholder for lifestyle image/icon since we rely on CSS/Lucide -->
+                    <div class="text-center p-6">
+                        <i data-lucide="users" class="w-24 h-24 text-blue-800/60 mx-auto mb-4"></i>
+                        <p class="text-blue-900 font-medium">A Community of Care</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="space-y-12">
+            <div class="text-center space-y-4">
+                <h2 class="text-4xl font-bold text-white drop-shadow-md">Our Services</h2>
+                <p class="text-white/90 text-lg max-w-2xl mx-auto">Comprehensive support tailored to individual needs.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Card 1: Adult Foster Care -->
+                <div class="glass-card rounded-[2.5rem] p-8 md:p-10 flex flex-col h-full">
+                    <div class="bg-blue-100/50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-md border border-white/40">
+                        <i data-lucide="home" class="w-8 h-8 text-blue-700"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Adult Foster Care (AFC)</h3>
+                    <ul class="space-y-4 flex-grow">
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-600"></i> Personal Care
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-600"></i> Meal Prep
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-600"></i> Medication Support
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-600"></i> Daily Supervision
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-600"></i> Social Engagement
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-600"></i> Case Management
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Staffing Services -->
+                <div class="glass-card rounded-[2.5rem] p-8 md:p-10 flex flex-col h-full">
+                    <div class="bg-purple-100/50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-md border border-white/40">
+                        <i data-lucide="stethoscope" class="w-8 h-8 text-purple-700"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Staffing Services</h3>
+                    <ul class="space-y-4 flex-grow">
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-blue-600"></i> RN Staffing
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-blue-600"></i> LPN Staffing
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-blue-600"></i> CNA Placement
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-blue-600"></i> HHA Placement
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="clock" class="w-5 h-5 text-blue-600"></i> Contract Staffing
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i> Temp-to-Hire
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Contact Section -->
+        <footer id="contact" class="glass-panel rounded-[3rem] p-8 md:p-12 text-center md:text-left">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">Get in Touch</h2>
+                        <p class="text-gray-700">We are here to answer any questions you may have.</p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex flex-col md:flex-row items-center md:items-start gap-4">
+                            <div class="bg-white/40 p-3 rounded-full">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-blue-900"></i>
+                            </div>
+                            <div class="text-center md:text-left">
+                                <h4 class="font-semibold text-gray-900">Address</h4>
+                                <p class="text-gray-800">321 Central Street, Suite 206<br>Lowell, MA 01852</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row items-center md:items-start gap-4">
+                            <div class="bg-white/40 p-3 rounded-full">
+                                <i data-lucide="phone" class="w-6 h-6 text-blue-900"></i>
+                            </div>
+                            <div class="text-center md:text-left">
+                                <h4 class="font-semibold text-gray-900">Phone</h4>
+                                <a href="tel:9787619771" class="text-gray-800 hover:text-blue-800 transition">(978) 761-9771</a>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row items-center md:items-start gap-4">
+                            <div class="bg-white/40 p-3 rounded-full">
+                                <i data-lucide="mail" class="w-6 h-6 text-blue-900"></i>
+                            </div>
+                            <div class="text-center md:text-left">
+                                <h4 class="font-semibold text-gray-900">Email</h4>
+                                <a href="mailto:carewatchafcllc@outlook.com" class="text-gray-800 hover:text-blue-800 transition">carewatchafcllc@outlook.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Code Placeholder -->
+                <div class="flex flex-col items-center justify-center space-y-4">
+                    <div class="w-64 h-64 glass-card rounded-3xl flex items-center justify-center p-4 relative group cursor-pointer">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-500/20 to-purple-500/20 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                        <!-- Simulated QR Pattern using CSS grid for visual effect -->
+                        <div class="w-full h-full border-4 border-gray-900/10 rounded-xl p-4 flex items-center justify-center bg-white/40">
+                            <div class="text-center space-y-2">
+                                <i data-lucide="qr-code" class="w-16 h-16 text-gray-800 mx-auto"></i>
+                                <span class="block text-sm font-medium text-gray-600">Scan to Save Contact</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 bg-white/30 px-4 py-2 rounded-full backdrop-blur-sm">Care Watch AFC & Staffing</p>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/20 text-center">
+                <p class="text-gray-700 text-sm">&copy; 2025 Care Watch AFC & Staffing. All rights reserved.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+    </script>
+</body>
+</html>
